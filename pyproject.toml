@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signaltoys"
+dynamic = ["version"]
+description = "Signal Toys: local-first SIGINT / OSINT workbench. Wi-Fi, cell, cameras, aircraft, satellites, vessels and RF layers on one map."
+readme = "README.md"
+license = "GPL-3.0-or-later"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "OSINT Community" }]
+requires-python = ">=3.9"
+keywords = ["osintforgood", "sigint", "osint", "rf", "ads-b", "ais", "cctv", "wifi", "sdr", "security-research"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Framework :: Flask",
+  "Environment :: Web Environment",
+  "Intended Audience :: Information Technology",
+  "Topic :: Security",
+  "Operating System :: OS Independent",
+]
+dependencies = [
+  "flask>=3.0.0",
+  "requests>=2.31.0",
+  "python-dotenv>=1.0.0",
+  "cachetools>=5.3.0",
+  "flask-limiter>=3.5.0",
+  "sgp4>=2.22",
+  "urllib3>=2.0",
+  "reportlab>=4.0",
+  "websocket-client>=1.6",
+  "PySocks>=1.7",
+  "socksio>=1.0",
+  "google-genai>=1.0.0",
+]
+
+[project.optional-dependencies]
+server = ["gunicorn>=21.0.0"]
+
+[project.urls]
+Homepage = "https://github.com/osintcommunity/signaltoys"
+Issues = "https://github.com/osintcommunity/signaltoys/issues"
+Community = "https://osint.community/"
+
+[project.scripts]
+signaltoys = "signaltoys.cli:main"
+
+[tool.setuptools]
+packages = ["signaltoys", "signaltoys.modules"]
+package-dir = { "" = "src" }
+include-package-data = true
+
+[tool.setuptools.dynamic]
+version = { attr = "signaltoys.__version__" }
+
+[tool.setuptools.package-data]
+signaltoys = ["templates/*.html", "static/css/*", "static/js/*", "static/fonts/*", "static/img/*"]
+"signaltoys.modules" = ["fonts/*.ttf"]

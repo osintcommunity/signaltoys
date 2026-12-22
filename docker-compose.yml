@@ -1,0 +1,18 @@
+# Usage:  docker compose up -d   →  http://localhost:8080
+# Reachable only from this computer (127.0.0.1). Optional datasets go in ./data.
+services:
+  signaltoys:
+    build: .
+    image: signaltoys:local
+    container_name: signaltoys
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - ./data:/app/data:ro
+      - signaltoys-state:/app/state
+volumes:
+  signaltoys-state:
